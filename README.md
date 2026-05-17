@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Smift Public Web
 
-## Getting Started
+Public Next.js front door for the Smift hackathon demo. The site is static-first, uses Bun as the only package manager, and renders curated public content only.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env.local` for local development. The public site reads only these build-time variables through `src/lib/config.ts`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `NEXT_PUBLIC_SITE_URL`
+- `NEXT_PUBLIC_WEB_APP_AUTH_BASE_URL`
+- `NEXT_PUBLIC_ALLOWED_RETURN_PATHS`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Do not add secrets, tokens, email addresses, workspace IDs, or private service URLs to `NEXT_PUBLIC_*` variables. Public variables are bundled into browser JavaScript at build time.
 
-## Learn More
+## Validation
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+bun run test
+bun run lint
+bun run typecheck
+bun run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`bun.lock` is the only package lockfile. `package-lock.json`, `yarn.lock`, and `pnpm-lock.yaml` must stay absent.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security Notes
 
-## Deploy on Vercel
+- `src/lib/config.ts` fails closed for missing keys and reports only the key name.
+- Public config rejects secret-shaped key names and secret-like values before they can be used by routes or components.
+- Auth handoff return paths must be relative, allowlisted, and free of token, email, workspace, or session query parameters.
+- Public artifacts must be redacted before display or download and must not include local workspace paths.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Styling
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app uses Tailwind v4 tokens in `src/app/globals.css` plus CSS Modules for component-owned layout when a component needs scoped selectors.
