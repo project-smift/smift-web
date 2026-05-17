@@ -36,6 +36,7 @@ bun run build
 - Public artifacts must be redacted before display or download and must not include local workspace paths.
 - Landing copy is curated in `src/content/smift.ts`; do not paste Bob transcripts, raw prompts, local file paths, or private docs into public content.
 - Stack role and IBM Bob evidence sections must use public summaries only; use `Public / Redacted` status for any artifact-derived claim.
+- Demo sequence and E2E safety tests live under `tests/e2e`; they scan rendered public HTML for workspace paths, secret-like values, unsafe schemes, and missing rel protections.
 
 ## Styling
 

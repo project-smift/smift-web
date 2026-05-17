@@ -163,10 +163,50 @@ export const publicEvidenceItems = [
   },
 ] as const;
 
+export const demoNarrative = {
+  eyebrow: "Public demo sequence",
+  title: "Judge path from trigger to approval",
+  summary:
+    "The demo sequence shows how Smift treats every channel message and generated artifact as untrusted data until policy review and human approval complete.",
+  steps: [
+    {
+      id: "channel-trigger",
+      title: "Channel trigger",
+      body: "A public channel event starts the workflow and is labeled as untrusted input before any tool execution.",
+      evidenceLabel: "Trigger metadata / Redacted",
+    },
+    {
+      id: "governed-workflow",
+      title: "Governed workflow",
+      body: "Smift routes the request through scoped planning, execution controls, and policy checks.",
+      evidenceLabel: "Workflow trace / Redacted",
+    },
+    {
+      id: "review-findings",
+      title: "Review findings",
+      body: "Review mode records findings, denied actions, and required approvals without exposing private prompt text.",
+      evidenceLabel: "Review report / Redacted",
+    },
+    {
+      id: "redacted-evidence",
+      title: "Redacted evidence packet",
+      body: "Public artifacts show phase, checksum, and status while private payloads stay out of the site.",
+      evidenceLabel: "Evidence packet / Public",
+    },
+    {
+      id: "approval-decision",
+      title: "Approval decision",
+      body: "A human operator approves the governed output only after redaction and policy checks pass.",
+      evidenceLabel: "Approval record / Redacted",
+    },
+  ],
+} as const;
+
 export const serializedPublicContent = JSON.stringify({
   architecturePreview,
   architectureSections,
   bobEvidenceSummary,
+  demoNarrative,
   publicEvidenceItems,
   publicHeroCtas,
   publicNavLinks,

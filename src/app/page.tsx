@@ -1,9 +1,11 @@
 import { StackCard } from "@/components/ui/cards/StackCard";
+import { DemoNarrative } from "@/components/ui/data-display/DemoNarrative";
 import { EvidenceSummary } from "@/components/ui/data-display/EvidenceSummary";
 import { PublicShell } from "@/components/ui/layouts/PublicShell";
 import {
   architectureSections,
   bobEvidenceSummary,
+  demoNarrative,
   publicEvidenceItems,
   publicHeroCtas,
   publicNavLinks,
@@ -138,6 +140,14 @@ export default function Home() {
           title="Stack evidence"
         />
       </section>
+
+      <DemoNarrative
+        className="mt-12"
+        eyebrow={demoNarrative.eyebrow}
+        steps={[...demoNarrative.steps]}
+        summary={demoNarrative.summary}
+        title={demoNarrative.title}
+      />
     </PublicShell>
   );
 }
