@@ -28,6 +28,16 @@ bun run build
 
 `bun.lock` is the only package lockfile. `package-lock.json`, `yarn.lock`, and `pnpm-lock.yaml` must stay absent.
 
+Docker validation uses the local Bun image and build-time public variables:
+
+```bash
+docker build \
+  --build-arg NEXT_PUBLIC_SITE_URL=https://public.smift.example \
+  --build-arg NEXT_PUBLIC_WEB_APP_AUTH_BASE_URL=https://app.smift.example/auth \
+  --build-arg NEXT_PUBLIC_ALLOWED_RETURN_PATHS=/,/demo,/docs,/download,/evidence,/security,/enterprise \
+  -t smift-web:local .
+```
+
 ## Security Notes
 
 - `src/lib/config.ts` fails closed for missing keys and reports only the key name.
