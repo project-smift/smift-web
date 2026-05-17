@@ -1,0 +1,6 @@
+Smift public architecture map
+
+Status: public redacted
+Workflow phase: architecture evidence
+
+This artifact lists service roles, public contract boundaries, and evidence ownership without local paths, secrets, or private payloads.

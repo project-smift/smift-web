@@ -43,7 +43,9 @@ docker build \
 - `src/lib/config.ts` fails closed for missing keys and reports only the key name.
 - Public config rejects secret-shaped key names and secret-like values before they can be used by routes or components.
 - Auth handoff return paths must be relative, allowlisted, and free of token, email, workspace, or session query parameters.
+- Public routes are limited to `/`, `/docs`, `/download`, `/demo`, `/evidence`, `/security`, and `/enterprise`; they render static public content and do not call private workflow APIs directly.
 - Public artifacts must be redacted before display or download and must not include local workspace paths.
+- Evidence downloads render only for artifacts marked `public` and `redacted`; private, restricted, pending, or unredacted artifacts stay unavailable.
 - Landing copy is curated in `src/content/smift.ts`; do not paste Bob transcripts, raw prompts, local file paths, or private docs into public content.
 - Stack role and IBM Bob evidence sections must use public summaries only; use `Public / Redacted` status for any artifact-derived claim.
 - Demo sequence and E2E safety tests live under `tests/e2e`; they scan rendered public HTML for workspace paths, secret-like values, unsafe schemes, and missing rel protections.

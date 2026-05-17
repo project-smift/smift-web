@@ -1,3 +1,4 @@
+import { PublicAuthActions } from "@/app/_public/PublicProductFrame";
 import { StackCard } from "@/components/ui/cards/StackCard";
 import { DemoNarrative } from "@/components/ui/data-display/DemoNarrative";
 import { EvidenceSummary } from "@/components/ui/data-display/EvidenceSummary";
@@ -56,6 +57,7 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <PublicAuthActions returnPath="/demo" />
         </div>
 
         <aside

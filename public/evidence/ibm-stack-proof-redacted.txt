@@ -1,0 +1,6 @@
+Smift IBM stack proof
+
+Status: public redacted
+Workflow phase: review findings
+
+This artifact summarizes Bob IDE, Bob Shell, review mode, watsonx, Orchestrate, and Prompt Lab usage with private session details removed.

@@ -1,13 +1,22 @@
+import type { EvidenceArtifact } from "@/components/ui/data-display/EvidenceDownloadTable";
+
 export const publicNavLinks = [
   { href: "/docs", label: "Docs" },
   { href: "/demo", label: "Demo" },
   { href: "/evidence", label: "Evidence" },
+  { href: "/download", label: "Download" },
   { href: "/security", label: "Security" },
+  { href: "/enterprise", label: "Enterprise" },
 ] as const;
 
 export const publicHeroCtas = [
   { href: "/demo", label: "Open live demo", variant: "primary" as const },
   { href: "/docs", label: "Read docs", variant: "secondary" as const },
+  {
+    href: "/download",
+    label: "Download evidence",
+    variant: "secondary" as const,
+  },
 ] as const;
 
 export const smiftLandingContent = {
@@ -163,6 +172,67 @@ export const publicEvidenceItems = [
   },
 ] as const;
 
+export const publicEvidenceArtifacts = [
+  {
+    checksum:
+      "sha256:5f3a91fd0b8f51cb1ecf74f20b4c5f7e7d3d8e61f7ed1fd80a8f3d5f5b8c7a21",
+    description:
+      "Public architecture summary with repository roles and private paths removed.",
+    downloadHref: "/evidence/architecture-map-redacted.txt",
+    fileSizeLabel: "3 KB",
+    fileType: "TXT",
+    id: "architecture-map-redacted",
+    name: "Architecture map",
+    redactionStatus: "redacted",
+    updatedAtLabel: "May 17, 2026",
+    visibility: "public",
+    workflowPhase: "Architecture evidence",
+  },
+  {
+    checksum:
+      "sha256:6b1d42eb1d63225a2c69bf23884bb09df035f4580ac5d6ac4194be9f92f10d63",
+    description:
+      "Public IBM Bob and IBM stack proof with only challenge-safe summaries.",
+    downloadHref: "/evidence/ibm-stack-proof-redacted.txt",
+    fileSizeLabel: "2 KB",
+    fileType: "TXT",
+    id: "ibm-stack-proof-redacted",
+    name: "IBM stack proof",
+    redactionStatus: "redacted",
+    updatedAtLabel: "May 17, 2026",
+    visibility: "public",
+    workflowPhase: "Review findings",
+  },
+  {
+    checksum:
+      "sha256:29729fd8f43310b6710e89e6b84d8df3d395d6de09f20d68652f77468116011a",
+    description:
+      "Public demo packet covering channel trigger, review, evidence, and approval states.",
+    downloadHref: "/evidence/demo-evidence-redacted.txt",
+    fileSizeLabel: "4 KB",
+    fileType: "TXT",
+    id: "demo-evidence-redacted",
+    name: "Demo evidence packet",
+    redactionStatus: "redacted",
+    updatedAtLabel: "May 17, 2026",
+    visibility: "public",
+    workflowPhase: "Approval decision",
+  },
+  {
+    checksum: "Withheld",
+    description:
+      "Private source capture retained outside the public site and never offered as a download.",
+    fileSizeLabel: "Withheld",
+    fileType: "Internal",
+    id: "private-source-capture",
+    name: "Private source capture",
+    redactionStatus: "unredacted",
+    updatedAtLabel: "Not published",
+    visibility: "private",
+    workflowPhase: "Channel trigger",
+  },
+] as const satisfies readonly EvidenceArtifact[];
+
 export const demoNarrative = {
   eyebrow: "Public demo sequence",
   title: "Judge path from trigger to approval",
@@ -208,6 +278,7 @@ export const serializedPublicContent = JSON.stringify({
   bobEvidenceSummary,
   demoNarrative,
   publicEvidenceItems,
+  publicEvidenceArtifacts,
   publicHeroCtas,
   publicNavLinks,
   smiftLandingContent,

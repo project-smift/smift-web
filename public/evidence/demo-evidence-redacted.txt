@@ -1,0 +1,6 @@
+Smift demo evidence packet
+
+Status: public redacted
+Workflow phase: approval decision
+
+This artifact summarizes the public demo path from channel trigger through governed review, evidence publication, and human approval.
