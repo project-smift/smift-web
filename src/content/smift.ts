@@ -39,3 +39,136 @@ export const architecturePreview = [
     role: "Runs the governed operator experience behind authenticated product routes.",
   },
 ] as const;
+
+export const architectureSections = [
+  {
+    name: "smift-ai-core",
+    description:
+      "Classifies untrusted work, prepares review plans, and keeps model output behind explicit human approval.",
+    status: "Governed AI boundary",
+    evidenceCount: 4,
+    tags: ["planning", "review", "redaction"],
+  },
+  {
+    name: "smift-openclaw",
+    description:
+      "Runs tool execution with narrow permissions and keeps channel input separate from executable instructions.",
+    status: "Tool control",
+    evidenceCount: 3,
+    tags: ["zero trust", "execution"],
+  },
+  {
+    name: "smift-ibm-stack",
+    description:
+      "Captures public proof for Bob IDE, Bob Shell, review mode, watsonx, Orchestrate, and Prompt Lab usage.",
+    status: "IBM evidence",
+    evidenceCount: 6,
+    tags: ["Bob IDE", "watsonx", "Orchestrate"],
+  },
+  {
+    name: "smift-proto",
+    description:
+      "Defines service contracts so review, workflow, and evidence events stay compatible across repositories.",
+    status: "Contract source",
+    evidenceCount: 2,
+    tags: ["protobuf", "contracts"],
+  },
+  {
+    name: "smift-schemas",
+    description:
+      "Owns portable data shapes for public evidence, redaction status, workflow phase, and approval state.",
+    status: "Schema proof",
+    evidenceCount: 2,
+    tags: ["schemas", "validation"],
+  },
+  {
+    name: "smift-back",
+    description:
+      "Coordinates workflow state, applies policy gates, and exposes reviewed outputs to trusted clients.",
+    status: "Workflow API",
+    evidenceCount: 3,
+    tags: ["approval", "policy"],
+  },
+  {
+    name: "smift-back-db",
+    description:
+      "Persists workflow state and evidence metadata without exposing private payloads to the public site.",
+    status: "Persistence",
+    evidenceCount: 2,
+    tags: ["metadata", "audit"],
+  },
+  {
+    name: "smift-web-app",
+    description:
+      "Hosts the authenticated operator workflow where account, review, approval, and evidence actions run.",
+    status: "Product app",
+    evidenceCount: 3,
+    tags: ["auth", "operator UI"],
+  },
+  {
+    name: "smift-web",
+    description:
+      "Publishes this public front door with curated static content, safe links, and redacted artifact summaries.",
+    status: "Public site",
+    evidenceCount: 5,
+    tags: ["public", "redacted"],
+  },
+] as const;
+
+export const bobEvidenceSummary = [
+  {
+    id: "bob-ide",
+    label: "Bob IDE and review mode",
+    summary:
+      "Bob IDE is used for implementation and review mode is used to inspect scoped changes before evidence is published.",
+    value: "Public / Redacted",
+  },
+  {
+    id: "bob-shell",
+    label: "Bob Shell validation",
+    summary:
+      "Bob Shell records command-level validation for tests, builds, and artifact checks without publishing local paths or secrets.",
+    value: "Public / Redacted",
+  },
+  {
+    id: "ibm-ai",
+    label: "watsonx, Orchestrate, and Prompt Lab",
+    summary:
+      "The IBM stack proof explains how watsonx, Orchestrate, and Prompt Lab support the demo lifecycle using public-safe summaries.",
+    value: "Public / Redacted",
+  },
+] as const;
+
+export const publicEvidenceItems = [
+  {
+    id: "architecture-map",
+    label: "Architecture map",
+    summary:
+      "Service responsibilities and contract boundaries are summarized from curated public repository metadata.",
+    value: "Public / Redacted",
+  },
+  {
+    id: "ibm-stack-proof",
+    label: "IBM stack proof",
+    summary:
+      "Bob IDE, Bob Shell, review mode, watsonx, Orchestrate, and Prompt Lab usage is summarized without transcripts.",
+    value: "Public / Redacted",
+  },
+  {
+    id: "demo-evidence",
+    label: "Demo evidence packet",
+    summary:
+      "The judge path shows channel trigger, governed review, evidence, and approval with private details removed.",
+    value: "Public / Redacted",
+  },
+] as const;
+
+export const serializedPublicContent = JSON.stringify({
+  architecturePreview,
+  architectureSections,
+  bobEvidenceSummary,
+  publicEvidenceItems,
+  publicHeroCtas,
+  publicNavLinks,
+  smiftLandingContent,
+});

@@ -1,6 +1,10 @@
+import { StackCard } from "@/components/ui/cards/StackCard";
+import { EvidenceSummary } from "@/components/ui/data-display/EvidenceSummary";
 import { PublicShell } from "@/components/ui/layouts/PublicShell";
 import {
-  architecturePreview,
+  architectureSections,
+  bobEvidenceSummary,
+  publicEvidenceItems,
   publicHeroCtas,
   publicNavLinks,
   smiftLandingContent,
@@ -86,20 +90,53 @@ export default function Home() {
           </p>
         </div>
         <div className="grid gap-3 md:grid-cols-3">
-          {architecturePreview.map((item) => (
-            <article
-              className="rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950"
+          {architectureSections.slice(0, 3).map((item) => (
+            <StackCard
+              description={item.description}
+              evidenceCount={item.evidenceCount}
               key={item.name}
-            >
-              <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
-                {item.name}
-              </h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                {item.role}
-              </p>
-            </article>
+              name={item.name}
+              status={item.status}
+              tags={[...item.tags]}
+            />
           ))}
         </div>
+      </section>
+
+      <section
+        aria-labelledby="stack-roles"
+        className="grid gap-4 pt-12 md:grid-cols-3"
+      >
+        <div className="md:col-span-3">
+          <h2
+            className="text-2xl font-semibold leading-8 text-zinc-950 dark:text-zinc-50"
+            id="stack-roles"
+          >
+            Public stack roles
+          </h2>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+            Every repository has a visible role in the governed demo, and the
+            public site summarizes only redacted evidence.
+          </p>
+        </div>
+        {architectureSections.map((item) => (
+          <StackCard
+            description={item.description}
+            evidenceCount={item.evidenceCount}
+            key={item.name}
+            name={item.name}
+            status={item.status}
+            tags={[...item.tags]}
+          />
+        ))}
+      </section>
+
+      <section className="grid gap-4 pt-12 md:grid-cols-2">
+        <EvidenceSummary evidence={[...bobEvidenceSummary]} title="IBM Bob" />
+        <EvidenceSummary
+          evidence={[...publicEvidenceItems]}
+          title="Stack evidence"
+        />
       </section>
     </PublicShell>
   );

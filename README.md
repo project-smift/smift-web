@@ -35,6 +35,7 @@ bun run build
 - Auth handoff return paths must be relative, allowlisted, and free of token, email, workspace, or session query parameters.
 - Public artifacts must be redacted before display or download and must not include local workspace paths.
 - Landing copy is curated in `src/content/smift.ts`; do not paste Bob transcripts, raw prompts, local file paths, or private docs into public content.
+- Stack role and IBM Bob evidence sections must use public summaries only; use `Public / Redacted` status for any artifact-derived claim.
 
 ## Styling
 

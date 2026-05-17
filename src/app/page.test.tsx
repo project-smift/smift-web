@@ -20,4 +20,33 @@ describe("public landing page", () => {
     expect(markup).not.toContain("Deploy Now");
     expect(markup).not.toContain("Vercel");
   });
+
+  test("renders architecture, IBM Bob, and stack evidence sections", () => {
+    const markup = renderToStaticMarkup(<Home />);
+
+    for (const service of [
+      "smift-ai-core",
+      "smift-openclaw",
+      "smift-ibm-stack",
+      "smift-proto",
+      "smift-schemas",
+      "smift-back",
+      "smift-back-db",
+      "smift-web-app",
+      "smift-web",
+    ]) {
+      expect(markup).toContain(service);
+    }
+
+    for (const term of [
+      "Bob IDE",
+      "Bob Shell",
+      "review mode",
+      "watsonx",
+      "Orchestrate",
+      "Prompt Lab",
+    ]) {
+      expect(markup).toContain(term);
+    }
+  });
 });
