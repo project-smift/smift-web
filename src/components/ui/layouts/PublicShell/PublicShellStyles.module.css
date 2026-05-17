@@ -1,0 +1,123 @@
+.shell {
+  --publicShellInlinePadding: clamp(1rem, 4vw, 4rem);
+  --publicShellHeaderGap: clamp(1rem, 3vw, 2rem);
+  --publicShellHeaderBlock: 1rem;
+  --publicShellContentWidth: 72rem;
+  --publicShellRadius: 999rem;
+  --publicShellControlPaddingBlock: 0.625rem;
+  --publicShellControlPaddingInline: 1rem;
+  --publicShellBorder: color-mix(in srgb, var(--foreground) 14%, transparent);
+  --publicShellMuted: color-mix(in srgb, var(--foreground) 68%, transparent);
+  --publicShellSubtle: color-mix(in srgb, var(--foreground) 7%, transparent);
+  --publicShellHover: color-mix(in srgb, var(--foreground) 11%, transparent);
+
+  min-height: 100svh;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--publicShellHeaderGap);
+  width: min(100%, var(--publicShellContentWidth));
+  margin-inline: auto;
+  padding: var(--publicShellHeaderBlock) var(--publicShellInlinePadding);
+}
+
+.brand {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.navLink,
+.primaryCta,
+.secondaryCta {
+  border-radius: var(--publicShellRadius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.navLink {
+  color: var(--publicShellMuted);
+  padding: var(--publicShellControlPaddingBlock)
+    var(--publicShellControlPaddingInline);
+}
+
+.navLink:hover {
+  background: var(--publicShellSubtle);
+  color: var(--foreground);
+}
+
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.primaryCta,
+.secondaryCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: var(--publicShellControlPaddingBlock)
+    var(--publicShellControlPaddingInline);
+}
+
+.primaryCta {
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.secondaryCta {
+  border: 0.0625rem solid var(--publicShellBorder);
+  color: var(--foreground);
+}
+
+.primaryCta:hover {
+  background: var(--publicShellMuted);
+}
+
+.secondaryCta:hover {
+  background: var(--publicShellHover);
+  border-color: transparent;
+}
+
+.main {
+  width: min(100%, var(--publicShellContentWidth));
+  margin-inline: auto;
+  padding: clamp(2.5rem, 8vw, 7rem) var(--publicShellInlinePadding)
+    clamp(3rem, 8vw, 7rem);
+}
+
+@media (min-width: 48rem) {
+  .nav {
+    display: flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navLink,
+  .primaryCta,
+  .secondaryCta {
+    transition: none;
+  }
+}

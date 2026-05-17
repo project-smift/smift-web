@@ -34,6 +34,7 @@ bun run build
 - Public config rejects secret-shaped key names and secret-like values before they can be used by routes or components.
 - Auth handoff return paths must be relative, allowlisted, and free of token, email, workspace, or session query parameters.
 - Public artifacts must be redacted before display or download and must not include local workspace paths.
+- Landing copy is curated in `src/content/smift.ts`; do not paste Bob transcripts, raw prompts, local file paths, or private docs into public content.
 
 ## Styling
 
