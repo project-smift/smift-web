@@ -2,7 +2,7 @@
   --publicShellInlinePadding: clamp(1rem, 4vw, 4rem);
   --publicShellHeaderGap: clamp(1rem, 3vw, 2rem);
   --publicShellHeaderBlock: 1rem;
-  --publicShellContentWidth: 72rem;
+  --publicShellContentWidth: 88rem;
   --publicShellRadius: 999rem;
   --publicShellControlPaddingBlock: 0.625rem;
   --publicShellControlPaddingInline: 1rem;
@@ -67,7 +67,7 @@
 }
 
 .ctas {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.5rem;
 }
@@ -110,6 +110,12 @@
 
 @media (min-width: 48rem) {
   .nav {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .ctas {
     display: flex;
   }
 }

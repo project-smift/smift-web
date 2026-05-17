@@ -1,5 +1,21 @@
 import type { EvidenceArtifact } from "@/components/ui/data-display/EvidenceDownloadTable";
 
+export const publicRoutePaths = [
+  "/",
+  "/docs",
+  "/download",
+  "/demo",
+  "/evidence",
+  "/security",
+  "/enterprise",
+] as const;
+
+export const publicFrontDoorViewportWidths = [
+  "20rem",
+  "48rem",
+  "80rem",
+] as const;
+
 export const publicNavLinks = [
   { href: "/docs", label: "Docs" },
   { href: "/demo", label: "Demo" },
@@ -277,9 +293,11 @@ export const serializedPublicContent = JSON.stringify({
   architectureSections,
   bobEvidenceSummary,
   demoNarrative,
+  publicFrontDoorViewportWidths,
   publicEvidenceItems,
   publicEvidenceArtifacts,
   publicHeroCtas,
   publicNavLinks,
+  publicRoutePaths,
   smiftLandingContent,
 });

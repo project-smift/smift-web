@@ -23,10 +23,15 @@ Do not add secrets, tokens, email addresses, workspace IDs, or private service U
 bun run test
 bun run lint
 bun run typecheck
-bun run build
+NEXT_PUBLIC_SITE_URL=https://public.smift.example \
+NEXT_PUBLIC_WEB_APP_AUTH_BASE_URL=https://app.smift.example/auth \
+NEXT_PUBLIC_ALLOWED_RETURN_PATHS=/,/demo,/docs,/download,/evidence,/security,/enterprise \
+  bun run build
 ```
 
 `bun.lock` is the only package lockfile. `package-lock.json`, `yarn.lock`, and `pnpm-lock.yaml` must stay absent.
+
+`tests/e2e/public-front-door.test.ts` validates the product front door at the required public route and responsive-width contract level: 20rem, 48rem, and 80rem.
 
 Docker validation uses the local Bun image and build-time public variables:
 
